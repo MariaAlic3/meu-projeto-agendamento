@@ -17,7 +17,9 @@ function App() {
   const hoje = hojeIso()
   const [dia, setDia] = useState(hoje)
   const [editando, setEditando] = useState<Agendamento>()
-  const agendamentosDoDia = agendamentos.filter((a) => a.data === dia)
+  const agendamentosDoDia = agendamentos
+    .filter((a) => a.data === dia)
+    .sort((a, b) => a.hora.localeCompare(b.hora))
 
   function atualizar(lista: Agendamento[]) {
     setAgendamentos(lista)
