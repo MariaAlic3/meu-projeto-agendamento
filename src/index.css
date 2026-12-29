@@ -234,6 +234,10 @@ input[type='time'] {
   font-weight: 600;
 }
 
+.alerta {
+  grid-column: 1 / -1;
+}
+
 button {
   height: 52px;
   margin-top: 4px;

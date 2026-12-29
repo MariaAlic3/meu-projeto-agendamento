@@ -14,7 +14,8 @@ Com menos confusão, ela atende melhor e não perde cliente por desencontro.
 ## Stack
 
 - React + Vite + TypeScript
-- Sem backend: os dados ficam em `src/data/agendamentos.json`
+- Sem backend: os agendamentos ficam salvos no navegador do aparelho
+  (`src/data/agendamentos.json` é só a lista inicial)
 
 ## Como rodar
 
