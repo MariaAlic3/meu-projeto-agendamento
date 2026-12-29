@@ -1,0 +1,264 @@
+/* Tema roxo e dourado. Pensado primeiro para o celular. */
+:root {
+  --texto: #2e1a47;
+  --texto-suave: #5b4e70;
+  --roxo: #5b2a8c;
+  --roxo-escuro: #32184f;
+  --roxo-medio: #4a2673;
+  --ouro: #d9b871;
+  --ouro-claro: #f6e7c1;
+  --ouro-foco: #b98f3e;
+  --papel: #fcfaff;
+  --lilas: #f1eafb;
+  --borda: #e4d7f5;
+  --borda-campo: #8a6fb0;
+  --sombra: 0 12px 30px -10px rgba(10, 2, 24, 0.55);
+  --lateral: 38px;
+  --titulos: 'Playfair Display', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+  background: var(--roxo-escuro);
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--roxo-escuro), var(--roxo-medio) 50%, var(--roxo-escuro));
+  color: var(--texto);
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+
+/* Cachos dourados nas laterais (só decoração). */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--lateral);
+  background: url('./assets/cachos.svg') repeat-y;
+  background-size: var(--lateral) auto;
+  pointer-events: none;
+}
+
+body::before {
+  left: 0;
+}
+
+body::after {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+main {
+  display: grid;
+  gap: 24px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px calc(var(--lateral) + 2px) 40px;
+}
+
+h1,
+h2 {
+  font-family: var(--titulos);
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 6px 0 10px;
+  padding: 20px 8px;
+  border: 2px solid var(--ouro);
+  border-radius: 14px;
+  outline: 1px solid var(--ouro);
+  outline-offset: 5px;
+  background: rgba(20, 6, 40, 0.35);
+  color: var(--ouro-claro);
+  font-size: 29px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+section {
+  align-self: start;
+  min-width: 0;
+  padding: 18px 14px;
+  border: 1px solid var(--ouro);
+  border-radius: 20px;
+  background: var(--papel);
+  box-shadow: var(--sombra);
+}
+
+.dia {
+  margin-top: 2px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.dia::first-letter {
+  text-transform: uppercase;
+}
+
+.aviso {
+  margin: 12px 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--lilas);
+  font-size: 14px;
+}
+
+.aviso strong {
+  display: block;
+}
+
+.vazio {
+  color: var(--texto-suave);
+}
+
+ul {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 14px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.hora {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--roxo);
+  color: #fff;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quem {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.quem strong {
+  display: block;
+  font-size: 17px;
+}
+
+.quem span {
+  color: var(--texto-suave);
+}
+
+li a {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--roxo);
+  border-radius: 12px;
+  color: var(--roxo);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+li a:hover {
+  background: var(--lilas);
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px 8px;
+  margin-top: 14px;
+}
+
+form p:nth-of-type(-n + 3),
+button {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--borda-campo);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 16px;
+}
+
+input[type='date'],
+input[type='time'] {
+  padding: 0 6px;
+}
+
+button {
+  height: 52px;
+  margin-top: 4px;
+  border: 1.5px solid var(--ouro);
+  border-radius: 14px;
+  background: var(--roxo);
+  color: #fff;
+  font: 600 17px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--roxo-medio);
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ouro-foco);
+  outline-offset: 2px;
+}
+
+@media (min-width: 860px) {
+  :root {
+    --lateral: 76px;
+  }
+
+  main {
+    grid-template-columns: 1fr 1fr;
+    max-width: 1080px;
+    padding-top: 40px;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    font-size: 38px;
+  }
+}

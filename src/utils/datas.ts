@@ -6,6 +6,12 @@ export function hojeIso(): string {
   return `${agora.getFullYear()}-${mes}-${dia}`
 }
 
+/** Dia da semana em português (ex.: "terça-feira"). */
+export function diaDaSemana(dataIso: string): string {
+  const [ano, mes, dia] = dataIso.split('-').map(Number)
+  return new Date(ano, mes - 1, dia).toLocaleDateString('pt-BR', { weekday: 'long' })
+}
+
 /** Converte aaaa-mm-dd para dd/mm/aaaa. */
 export function formatarData(dataIso: string): string {
   const [ano, mes, dia] = dataIso.split('-')

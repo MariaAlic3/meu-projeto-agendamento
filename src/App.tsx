@@ -3,7 +3,7 @@ import FormularioAgendamento from './components/FormularioAgendamento'
 import ListaAgendamentos from './components/ListaAgendamentos'
 import dadosIniciais from './data/agendamentos.json'
 import type { Agendamento } from './types/agendamento'
-import { formatarData, hojeIso } from './utils/datas'
+import { diaDaSemana, formatarData, hojeIso } from './utils/datas'
 
 function App() {
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>(dadosIniciais)
@@ -18,10 +18,19 @@ function App() {
   return (
     <main>
       <h1>Agenda do Salão</h1>
-      <h2>Agendamentos de hoje ({formatarData(hoje)})</h2>
-      <ListaAgendamentos agendamentos={agendamentosDoDia} />
-      <h2>Novo agendamento</h2>
-      <FormularioAgendamento dataInicial={hoje} onAdicionar={adicionar} />
+      <section>
+        <h2>Agendamentos de hoje ({formatarData(hoje)})</h2>
+        <p className="dia">{diaDaSemana(hoje)}</p>
+        <p className="aviso">
+          <strong>Área reservada do salão</strong>
+          Informações privadas das clientes, para uso exclusivo da cabeleireira.
+        </p>
+        <ListaAgendamentos agendamentos={agendamentosDoDia} />
+      </section>
+      <section>
+        <h2>Novo agendamento</h2>
+        <FormularioAgendamento dataInicial={hoje} onAdicionar={adicionar} />
+      </section>
     </main>
   )
 }
