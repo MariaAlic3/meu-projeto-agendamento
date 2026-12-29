@@ -64,3 +64,14 @@ export function agendar(existentes: Agendamento[], novo: Agendamento): Resultado
   }
   return { ok: true, agendamentos: [...existentes, novo] }
 }
+
+/**
+ * Altera um agendamento existente, com a mesma regra de conflito.
+ * Ele não conflita consigo mesmo e continua no mesmo lugar da lista.
+ */
+export function remarcar(existentes: Agendamento[], alterado: Agendamento): ResultadoAgendamento {
+  const outros = existentes.filter((a) => a.id !== alterado.id)
+  const resultado = agendar(outros, alterado)
+  if (!resultado.ok) return { ...resultado, agendamentos: existentes }
+  return { ok: true, agendamentos: existentes.map((a) => (a.id === alterado.id ? alterado : a)) }
+}

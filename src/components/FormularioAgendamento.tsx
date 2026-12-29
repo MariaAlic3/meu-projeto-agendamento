@@ -4,20 +4,28 @@ import type { Agendamento } from '../types/agendamento'
 
 interface FormularioAgendamentoProps {
   dataInicial: string
-  onAdicionar: (novo: Omit<Agendamento, 'id'>) => string | undefined
+  /** Preenchido quando ela está editando um horário já marcado */
+  agendamento?: Agendamento
+  onSalvar: (dados: Omit<Agendamento, 'id'>) => string | undefined
+  onDesistir: () => void
 }
 
-function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamentoProps) {
-  const [cliente, setCliente] = useState('')
-  const [email, setEmail] = useState('')
-  const [servico, setServico] = useState('')
-  const [data, setData] = useState(dataInicial)
-  const [hora, setHora] = useState('')
+function FormularioAgendamento({
+  dataInicial,
+  agendamento,
+  onSalvar,
+  onDesistir,
+}: FormularioAgendamentoProps) {
+  const [cliente, setCliente] = useState(agendamento?.cliente ?? '')
+  const [email, setEmail] = useState(agendamento?.email ?? '')
+  const [servico, setServico] = useState(agendamento?.servico ?? '')
+  const [data, setData] = useState(agendamento?.data ?? dataInicial)
+  const [hora, setHora] = useState(agendamento?.hora ?? '')
   const [erro, setErro] = useState<string>()
 
   function handleSubmit(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
-    const recusa = onAdicionar({ cliente, email, servico, data, hora })
+    const recusa = onSalvar({ cliente, email, servico, data, hora })
     setErro(recusa)
     // Recusado: mantém o que foi digitado para ela só trocar o horário.
     if (recusa) return
@@ -31,7 +39,7 @@ function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamen
     <form onSubmit={handleSubmit}>
       <p>
         <label>
-          Cliente <input value={cliente} onChange={(e) => setCliente(e.target.value)} required />
+          Cliente <input autoFocus={agendamento !== undefined} value={cliente} onChange={(e) => setCliente(e.target.value)} required />
         </label>
       </p>
       <p>
@@ -59,7 +67,12 @@ function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamen
           {erro}
         </p>
       )}
-      <button type="submit">Adicionar</button>
+      <button type="submit">{agendamento ? 'Salvar alteração' : 'Adicionar'}</button>
+      {agendamento && (
+        <button type="button" className="secundario" onClick={onDesistir}>
+          Desistir da alteração
+        </button>
+      )}
     </form>
   )
 }

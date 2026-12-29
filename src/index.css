@@ -196,7 +196,7 @@ form {
 
 form p:nth-of-type(-n + 3),
 .erro,
-button {
+form button {
   grid-column: 1 / -1;
 }
 
@@ -264,6 +264,24 @@ button.secundario {
 
 button.secundario:hover {
   background: var(--lilas);
+}
+
+.acoes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.acoes p {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+button.secundario.perigo {
+  border-color: #b91c1c;
+  color: #991b1b;
 }
 
 button {

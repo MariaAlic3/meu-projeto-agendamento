@@ -4,7 +4,7 @@ import ListaAgendamentos from './components/ListaAgendamentos'
 import SeletorDia from './components/SeletorDia'
 import dadosIniciais from './data/agendamentos.json'
 import type { Agendamento } from './types/agendamento'
-import { agendar } from './utils/agendar'
+import { agendar, remarcar } from './utils/agendar'
 import { carregarAgenda, salvarAgenda } from './utils/armazenamento'
 import { diaDaSemana, formatarData, hojeIso } from './utils/datas'
 
@@ -16,6 +16,7 @@ function App() {
   const [naoSalvou, setNaoSalvou] = useState(false)
   const hoje = hojeIso()
   const [dia, setDia] = useState(hoje)
+  const [editando, setEditando] = useState<Agendamento>()
   const agendamentosDoDia = agendamentos.filter((a) => a.data === dia)
 
   function atualizar(lista: Agendamento[]) {
@@ -33,6 +34,24 @@ function App() {
       setDia(novo.data)
     }
     return resultado.erro
+  }
+
+  /** Salva a alteração; devolve a mensagem de erro se o horário estiver ocupado. */
+  function alterar(atual: Agendamento, dados: Omit<Agendamento, 'id'>): string | undefined {
+    // O término só continua valendo se o início não mudou.
+    const horaFim = dados.hora === atual.hora ? atual.horaFim : undefined
+    const resultado = remarcar(agendamentos, { ...atual, ...dados, horaFim })
+    if (resultado.ok) {
+      atualizar(resultado.agendamentos)
+      setDia(dados.data)
+      setEditando(undefined)
+    }
+    return resultado.erro
+  }
+
+  function cancelar(id: number) {
+    atualizar(agendamentos.filter((a) => a.id !== id))
+    if (editando?.id === id) setEditando(undefined)
   }
 
   return (
@@ -60,11 +79,22 @@ function App() {
           Informações privadas das clientes, para uso exclusivo da cabeleireira.
         </p>
         <SeletorDia dia={dia} hoje={hoje} onMudar={setDia} />
-        <ListaAgendamentos agendamentos={agendamentosDoDia} />
+        <ListaAgendamentos
+          agendamentos={agendamentosDoDia}
+          onEditar={setEditando}
+          onCancelar={cancelar}
+        />
       </section>
       <section>
-        <h2>Novo agendamento</h2>
-        <FormularioAgendamento dataInicial={hoje} onAdicionar={adicionar} />
+        <h2>{editando ? 'Editar agendamento' : 'Novo agendamento'}</h2>
+        {/* A key recria o formulário ao trocar entre marcar e editar. */}
+        <FormularioAgendamento
+          key={editando?.id ?? 'novo'}
+          dataInicial={hoje}
+          agendamento={editando}
+          onSalvar={editando ? (dados) => alterar(editando, dados) : adicionar}
+          onDesistir={() => setEditando(undefined)}
+        />
       </section>
     </main>
   )
