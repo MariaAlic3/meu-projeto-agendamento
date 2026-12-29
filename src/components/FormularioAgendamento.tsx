@@ -64,7 +64,12 @@ function FormularioAgendamento({
       </p>
       <p>
         <label>
-          Data <input type="date" value={data} onChange={(e) => setData(e.target.value)} required />
+          Data <input
+            type="date"
+            // Não oferece dias passados (exceto o do horário que está sendo editado).
+            min={agendamento && agendamento.data < dataInicial ? agendamento.data : dataInicial}
+            value={data}
+            onChange={(e) => setData(e.target.value)} required />
         </label>
       </p>
       <p>

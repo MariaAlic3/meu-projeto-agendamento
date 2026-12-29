@@ -7,6 +7,7 @@ import type { Agendamento } from './types/agendamento'
 import { agendar, remarcar } from './utils/agendar'
 import { carregarAgenda, salvarAgenda } from './utils/armazenamento'
 import { diaDaSemana, formatarData, hojeIso } from './utils/datas'
+import { validarData } from './utils/validarData'
 
 const aparelho = () => window.localStorage
 
@@ -28,6 +29,8 @@ function App() {
 
   /** Devolve a mensagem de erro quando o horário é recusado. */
   function adicionar(novo: Omit<Agendamento, 'id'>): string | undefined {
+    const dataRecusada = validarData(novo.data, hoje)
+    if (dataRecusada) return dataRecusada
     const proximoId = Math.max(0, ...agendamentos.map((a) => a.id)) + 1
     const resultado = agendar(agendamentos, { id: proximoId, ...novo })
     if (resultado.ok) {
@@ -40,6 +43,8 @@ function App() {
 
   /** Salva a alteração; devolve a mensagem de erro se o horário estiver ocupado. */
   function alterar(atual: Agendamento, dados: Omit<Agendamento, 'id'>): string | undefined {
+    const dataRecusada = validarData(dados.data, hoje, atual.data)
+    if (dataRecusada) return dataRecusada
     const resultado = remarcar(agendamentos, { ...atual, ...dados })
     if (resultado.ok) {
       atualizar(resultado.agendamentos)
