@@ -1,7 +1,7 @@
 export interface Agendamento {
   id: number
   cliente: string
-  /** E-mail da cliente, para envio da confirmação */
+  /** E-mail da cliente, para envio da confirmação ("" se ela não tiver) */
   email: string
   servico: string
   /** Data no formato aaaa-mm-dd (exibida na tela como dd/mm/aaaa) */

@@ -54,7 +54,7 @@ function FormularioAgendamento({
       </p>
       <p>
         <label>
-          E-mail <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          E-mail (opcional) <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
       </p>
       <p>

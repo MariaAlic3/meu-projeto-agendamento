@@ -22,7 +22,7 @@ function ItemAgendamento({ agendamento, onEditar, onCancelar }: ItemAgendamentoP
           {agendamento.horaFim ?? calcularTermino(agendamento.hora, 60) ?? '24:00'}
         </span>
       </div>
-      <BotaoEmailConfirmacao agendamento={agendamento} />
+      {agendamento.email && <BotaoEmailConfirmacao agendamento={agendamento} />}
       {confirmando ? (
         <div className="acoes">
           <p role="alert">
