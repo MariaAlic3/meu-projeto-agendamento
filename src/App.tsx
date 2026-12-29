@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import FormularioAgendamento from './components/FormularioAgendamento'
 import ListaAgendamentos from './components/ListaAgendamentos'
+import SeletorDia from './components/SeletorDia'
 import dadosIniciais from './data/agendamentos.json'
 import type { Agendamento } from './types/agendamento'
 import { agendar } from './utils/agendar'
@@ -14,7 +15,8 @@ function App() {
   const [agendamentos, setAgendamentos] = useState<Agendamento[]>(carregada.agendamentos)
   const [naoSalvou, setNaoSalvou] = useState(false)
   const hoje = hojeIso()
-  const agendamentosDoDia = agendamentos.filter((a) => a.data === hoje)
+  const [dia, setDia] = useState(hoje)
+  const agendamentosDoDia = agendamentos.filter((a) => a.data === dia)
 
   function atualizar(lista: Agendamento[]) {
     setAgendamentos(lista)
@@ -25,7 +27,11 @@ function App() {
   function adicionar(novo: Omit<Agendamento, 'id'>): string | undefined {
     const proximoId = Math.max(0, ...agendamentos.map((a) => a.id)) + 1
     const resultado = agendar(agendamentos, { id: proximoId, ...novo })
-    if (resultado.ok) atualizar(resultado.agendamentos)
+    if (resultado.ok) {
+      atualizar(resultado.agendamentos)
+      // Mostra o dia marcado, para o horário não "sumir" da tela.
+      setDia(novo.data)
+    }
     return resultado.erro
   }
 
@@ -43,12 +49,17 @@ function App() {
         </p>
       )}
       <section>
-        <h2>Agendamentos de hoje ({formatarData(hoje)})</h2>
-        <p className="dia">{diaDaSemana(hoje)}</p>
+        <h2>
+          {dia === hoje
+            ? `Agendamentos de hoje (${formatarData(dia)})`
+            : `Agendamentos de ${formatarData(dia)}`}
+        </h2>
+        <p className="dia">{diaDaSemana(dia)}</p>
         <p className="aviso">
           <strong>Área reservada do salão</strong>
           Informações privadas das clientes, para uso exclusivo da cabeleireira.
         </p>
+        <SeletorDia dia={dia} hoje={hoje} onMudar={setDia} />
         <ListaAgendamentos agendamentos={agendamentosDoDia} />
       </section>
       <section>

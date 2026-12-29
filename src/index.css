@@ -238,6 +238,34 @@ input[type='time'] {
   grid-column: 1 / -1;
 }
 
+.seletor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.seletor label,
+.seletor label ~ button {
+  grid-column: 1 / -1;
+}
+
+button.secundario {
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1.5px solid var(--roxo);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--roxo);
+  font-size: 15px;
+}
+
+button.secundario:hover {
+  background: var(--lilas);
+}
+
 button {
   height: 52px;
   margin-top: 4px;

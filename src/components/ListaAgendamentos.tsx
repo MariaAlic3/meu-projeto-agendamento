@@ -7,7 +7,7 @@ interface ListaAgendamentosProps {
 
 function ListaAgendamentos({ agendamentos }: ListaAgendamentosProps) {
   if (agendamentos.length === 0) {
-    return <p className="vazio">Nenhum agendamento para hoje.</p>
+    return <p className="vazio">Nenhum agendamento neste dia.</p>
   }
 
   return (
