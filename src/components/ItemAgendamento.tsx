@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Agendamento } from '../types/agendamento'
+import { calcularTermino } from '../utils/horarios'
 import BotaoEmailConfirmacao from './BotaoEmailConfirmacao'
 
 interface ItemAgendamentoProps {
@@ -16,7 +17,10 @@ function ItemAgendamento({ agendamento, onEditar, onCancelar }: ItemAgendamentoP
       <span className="hora">{agendamento.hora}</span>
       <div className="quem">
         <strong>{agendamento.cliente}</strong>
-        <span>{agendamento.servico}</span>
+        <span>
+          {agendamento.servico}, até{' '}
+          {agendamento.horaFim ?? calcularTermino(agendamento.hora, 60) ?? '24:00'}
+        </span>
       </div>
       <BotaoEmailConfirmacao agendamento={agendamento} />
       {confirmando ? (

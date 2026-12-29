@@ -195,6 +195,7 @@ form {
 }
 
 form p:nth-of-type(-n + 3),
+.tudo,
 .erro,
 form button {
   grid-column: 1 / -1;
@@ -207,7 +208,8 @@ label {
   font-weight: 500;
 }
 
-input {
+input,
+select {
   width: 100%;
   min-width: 0;
   height: 48px;
@@ -300,6 +302,7 @@ button:hover {
 }
 
 input:focus-visible,
+select:focus-visible,
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid var(--ouro-foco);

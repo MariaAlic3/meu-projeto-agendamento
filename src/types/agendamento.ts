@@ -10,8 +10,8 @@ export interface Agendamento {
   hora: string
   /**
    * Hora de término no formato hh:mm.
-   * Opcional porque os agendamentos antigos (e o formulário atual) ainda não
-   * informam o término; nesse caso a regra de conflito assume 60 minutos.
+   * Opcional porque agendamentos antigos não têm o término; nesse caso a
+   * regra de conflito assume 60 minutos. O formulário sempre informa.
    * Campo criado na etapa "verde" do TDD, porque o teste de conflito o usa.
    */
   horaFim?: string

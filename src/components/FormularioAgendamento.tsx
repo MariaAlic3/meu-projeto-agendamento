@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Agendamento } from '../types/agendamento'
+import { DURACOES, calcularTermino, duracaoDe, formatarDuracao } from '../utils/horarios'
 
 interface FormularioAgendamentoProps {
   dataInicial: string
@@ -21,11 +22,19 @@ function FormularioAgendamento({
   const [servico, setServico] = useState(agendamento?.servico ?? '')
   const [data, setData] = useState(agendamento?.data ?? dataInicial)
   const [hora, setHora] = useState(agendamento?.hora ?? '')
+  const [duracao, setDuracao] = useState(duracaoDe(agendamento?.hora, agendamento?.horaFim))
+  // Mantém na lista uma duração salva que não esteja entre as opções.
+  const duracoes = DURACOES.includes(duracao) ? DURACOES : [...DURACOES, duracao]
   const [erro, setErro] = useState<string>()
 
   function handleSubmit(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
-    const recusa = onSalvar({ cliente, email, servico, data, hora })
+    const horaFim = calcularTermino(hora, duracao)
+    if (!horaFim) {
+      setErro('O atendimento precisa terminar no mesmo dia. Escolha outra hora ou duração.')
+      return
+    }
+    const recusa = onSalvar({ cliente, email, servico, data, hora, horaFim })
     setErro(recusa)
     // Recusado: mantém o que foi digitado para ela só trocar o horário.
     if (recusa) return
@@ -33,6 +42,7 @@ function FormularioAgendamento({
     setEmail('')
     setServico('')
     setHora('')
+    setDuracao(60)
   }
 
   return (
@@ -60,6 +70,18 @@ function FormularioAgendamento({
       <p>
         <label>
           Hora <input type="time" value={hora} onChange={(e) => setHora(e.target.value)} required />
+        </label>
+      </p>
+      <p className="tudo">
+        <label>
+          Duração{' '}
+          <select value={duracao} onChange={(e) => setDuracao(Number(e.target.value))}>
+            {duracoes.map((minutos) => (
+              <option key={minutos} value={minutos}>
+                {formatarDuracao(minutos)}
+              </option>
+            ))}
+          </select>
         </label>
       </p>
       {erro && (

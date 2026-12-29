@@ -38,9 +38,7 @@ function App() {
 
   /** Salva a alteração; devolve a mensagem de erro se o horário estiver ocupado. */
   function alterar(atual: Agendamento, dados: Omit<Agendamento, 'id'>): string | undefined {
-    // O término só continua valendo se o início não mudou.
-    const horaFim = dados.hora === atual.hora ? atual.horaFim : undefined
-    const resultado = remarcar(agendamentos, { ...atual, ...dados, horaFim })
+    const resultado = remarcar(agendamentos, { ...atual, ...dados })
     if (resultado.ok) {
       atualizar(resultado.agendamentos)
       setDia(dados.data)
