@@ -4,7 +4,7 @@ import type { Agendamento } from '../types/agendamento'
 
 interface FormularioAgendamentoProps {
   dataInicial: string
-  onAdicionar: (novo: Omit<Agendamento, 'id'>) => void
+  onAdicionar: (novo: Omit<Agendamento, 'id'>) => string | undefined
 }
 
 function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamentoProps) {
@@ -13,10 +13,14 @@ function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamen
   const [servico, setServico] = useState('')
   const [data, setData] = useState(dataInicial)
   const [hora, setHora] = useState('')
+  const [erro, setErro] = useState<string>()
 
   function handleSubmit(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
-    onAdicionar({ cliente, email, servico, data, hora })
+    const recusa = onAdicionar({ cliente, email, servico, data, hora })
+    setErro(recusa)
+    // Recusado: mantém o que foi digitado para ela só trocar o horário.
+    if (recusa) return
     setCliente('')
     setEmail('')
     setServico('')
@@ -50,6 +54,11 @@ function FormularioAgendamento({ dataInicial, onAdicionar }: FormularioAgendamen
           Hora <input type="time" value={hora} onChange={(e) => setHora(e.target.value)} required />
         </label>
       </p>
+      {erro && (
+        <p className="erro" role="alert">
+          {erro}
+        </p>
+      )}
       <button type="submit">Adicionar</button>
     </form>
   )

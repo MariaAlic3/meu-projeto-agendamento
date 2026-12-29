@@ -3,6 +3,7 @@ import FormularioAgendamento from './components/FormularioAgendamento'
 import ListaAgendamentos from './components/ListaAgendamentos'
 import dadosIniciais from './data/agendamentos.json'
 import type { Agendamento } from './types/agendamento'
+import { agendar } from './utils/agendar'
 import { diaDaSemana, formatarData, hojeIso } from './utils/datas'
 
 function App() {
@@ -10,9 +11,12 @@ function App() {
   const hoje = hojeIso()
   const agendamentosDoDia = agendamentos.filter((a) => a.data === hoje)
 
-  function adicionar(novo: Omit<Agendamento, 'id'>) {
+  /** Devolve a mensagem de erro quando o horário é recusado. */
+  function adicionar(novo: Omit<Agendamento, 'id'>): string | undefined {
     const proximoId = Math.max(0, ...agendamentos.map((a) => a.id)) + 1
-    setAgendamentos([...agendamentos, { id: proximoId, ...novo }])
+    const resultado = agendar(agendamentos, { id: proximoId, ...novo })
+    setAgendamentos(resultado.agendamentos)
+    return resultado.erro
   }
 
   return (
